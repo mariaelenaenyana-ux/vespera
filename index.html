@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vespera Hotel | Coastal Serenity on Samal Island</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <base target="_blank">
+</head>
+<body class="antialiased">
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-text serif">VESPERA</div>
+    </div>
+
+    <!-- Custom Cursor (Desktop Only) -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 nav-hidden">
+        <div class="glass bg-white/80 backdrop-blur-md shadow-lg">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#" class="text-2xl serif font-semibold text-[#2C5F6F] tracking-widest">VESPERA</a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#rooms" class="text-sm tracking-widest hover:text-[#E07A5F] transition-colors">ROOMS</a>
+                    <a href="#amenities" class="text-sm tracking-widest hover:text-[#E07A5F] transition-colors">AMENITIES</a>
+                    <a href="#dining" class="text-sm tracking-widest hover:text-[#E07A5F] transition-colors">DINING</a>
+                    <a href="#contact" class="text-sm tracking-widest hover:text-[#E07A5F] transition-colors">CONTACT</a>
+                    <button onclick="scrollToBooking()" class="btn-luxury bg-[#E07A5F] text-white px-6 py-2 rounded-full text-sm tracking-wider hover:bg-[#d4694f] transition-colors">
+                        BOOK NOW
+                    </button>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-[#2C5F6F] focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 bg-[#2C5F6F] z-40 flex flex-col justify-center items-center space-y-8 text-white">
+        <a href="#rooms" class="text-2xl serif tracking-widest hover:text-[#E07A5F] transition-colors mobile-link">ROOMS</a>
+        <a href="#amenities" class="text-2xl serif tracking-widest hover:text-[#E07A5F] transition-colors mobile-link">AMENITIES</a>
+        <a href="#dining" class="text-2xl serif tracking-widest hover:text-[#E07A5F] transition-colors mobile-link">DINING</a>
+        <a href="#contact" class="text-2xl serif tracking-widest hover:text-[#E07A5F] transition-colors mobile-link">CONTACT</a>
+        <button onclick="scrollToBooking()" class="mobile-link mt-8 border-2 border-white px-8 py-3 rounded-full text-lg tracking-widest hover:bg-white hover:text-[#2C5F6F] transition-all">
+            BOOK NOW
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen overflow-hidden">
+        <!-- Background Image with Parallax -->
+        <div class="absolute inset-0 parallax-layer" data-speed="0.5">
+            <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1920&q=80" 
+                 alt="Samal Island Beach" 
+                 class="w-full h-full object-cover scale-110">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-[#F5F1E8]"></div>
+        </div>
+
+        <!-- Floating Elements -->
+        <div class="absolute top-20 right-10 w-32 h-32 rounded-full bg-white/10 backdrop-blur-sm float hidden lg:block"></div>
+        <div class="absolute bottom-40 left-20 w-20 h-20 rounded-full bg-[#E07A5F]/20 backdrop-blur-sm float hidden lg:block" style="animation-delay: 2s;"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 h-full flex flex-col justify-center items-center text-center px-6">
+            <div class="overflow-hidden mb-4">
+                <h1 class="serif text-6xl md:text-8xl lg:text-9xl text-white font-light tracking-wider opacity-0 translate-y-full" id="hero-title">
+                    VESPERA
+                </h1>
+            </div>
+            <div class="overflow-hidden mb-8">
+                <p class="text-lg md:text-2xl text-white/90 tracking-[0.3em] font-light opacity-0 translate-y-full" id="hero-subtitle">
+                    COASTAL SERENITY
+                </p>
+            </div>
+            <div class="overflow-hidden">
+                <p class="text-white/80 max-w-md mx-auto mb-12 opacity-0 translate-y-full" id="hero-desc">
+                    Escape to Samal Island's premier beachfront retreat, where turquoise waters meet pristine sands
+                </p>
+            </div>
+            <button onclick="scrollToBooking()" class="btn-luxury bg-white text-[#2C5F6F] px-10 py-4 rounded-full text-sm tracking-widest font-semibold hover:bg-[#E07A5F] hover:text-white transition-all duration-300 opacity-0 scale-0" id="hero-cta">
+                BEGIN YOUR JOURNEY
+            </button>
+        </div>
+
+        <!-- Wave SVG -->
+        <div class="wave-container">
+            <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path class="wave-path" d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="#F5F1E8" opacity=".25"></path>
+                <path class="wave-path" d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" fill="#F5F1E8" opacity=".5"></path>
+                <path class="wave-path" d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="#F5F1E8"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Introduction Section -->
+    <section id="intro" class="py-24 px-6 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-6">
+                    <span class="text-[#E07A5F] tracking-[0.3em] text-sm font-semibold">WELCOME TO PARADISE</span>
+                    <h2 class="serif text-5xl md:text-6xl text-[#1A3A4A] leading-tight">
+                        Where Time <br>
+                        <span class="italic text-[#2C5F6F]">Slows Down</span>
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        Nestled on the pristine shores of Samal Island, Vespera Hotel offers an exclusive sanctuary where the rhythm of the waves sets the pace for your perfect getaway. Whether you're seeking a family adventure or a tranquil retreat, our beachfront resort promises memories that linger long after the tan fades.
+                    </p>
+                    <div class="flex items-center space-x-8 pt-4">
+                        <div class="text-center">
+                            <span class="block serif text-4xl text-[#2C5F6F]">50+</span>
+                            <span class="text-xs tracking-widest text-gray-500">ROOMS</span>
+                        </div>
+                        <div class="w-px h-12 bg-gray-300"></div>
+                        <div class="text-center">
+                            <span class="block serif text-4xl text-[#2C5F6F]">5★</span>
+                            <span class="text-xs tracking-widest text-gray-500">SERVICE</span>
+                        </div>
+                        <div class="w-px h-12 bg-gray-300"></div>
+                        <div class="text-center">
+                            <span class="block serif text-4xl text-[#2C5F6F]">24/7</span>
+                            <span class="text-xs tracking-widest text-gray-500">CONCIERGE</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="img-zoom rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80" 
+                             alt="Resort Pool" 
+                             class="w-full h-[600px] object-cover">
+                    </div>
+                    <div class="absolute -bottom-8 -left-8 bg-white p-6 rounded-lg shadow-xl max-w-xs hidden md:block">
+                        <p class="serif text-xl text-[#2C5F6F] italic">"The perfect blend of luxury and nature"</p>
+                        <div class="mt-4 flex items-center space-x-2">
+                            <div class="flex text-[#E07A5F]">★★★★★</div>
+                            <span class="text-sm text-gray-500">Guest Review</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-[#E07A5F] tracking-[0.3em] text-sm font-semibold">ACCOMMODATIONS</span>
+                <h2 class="serif text-5xl md:text-6xl text-[#1A3A4A] mt-4">Sanctuary by the Sea</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Standard Room -->
+                <div class="card-3d group cursor-pointer" onclick="selectRoom('standard')">
+                    <div class="relative overflow-hidden rounded-2xl mb-6">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" 
+                             alt="Standard Room" 
+                             class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="text-sm tracking-widest">FROM ₱5,000/NIGHT</span>
+                        </div>
+                    </div>
+                    <h3 class="serif text-2xl text-[#1A3A4A] mb-2">Standard Rooms</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Cozy comfort with modern amenities, perfect for solo travelers or couples seeking a peaceful retreat.</p>
+                    <div class="mt-4 flex items-center text-[#2C5F6F] text-sm font-semibold group-hover:text-[#E07A5F] transition-colors">
+                        <span>VIEW DETAILS</span>
+                        <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Deluxe Ocean View -->
+                <div class="card-3d group cursor-pointer" onclick="selectRoom('deluxe')">
+                    <div class="relative overflow-hidden rounded-2xl mb-6">
+                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80" 
+                             alt="Deluxe Ocean View" 
+                             class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-[#E07A5F] text-white px-3 py-1 rounded-full text-xs tracking-wider">POPULAR</div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="text-sm tracking-widest">FROM ₱10,000/NIGHT</span>
+                        </div>
+                    </div>
+                    <h3 class="serif text-2xl text-[#1A3A4A] mb-2">Deluxe Ocean View</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Wake up to panoramic views of the Davao Gulf. Private balcony and premium furnishings await.</p>
+                    <div class="mt-4 flex items-center text-[#2C5F6F] text-sm font-semibold group-hover:text-[#E07A5F] transition-colors">
+                        <span>VIEW DETAILS</span>
+                        <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Family Suite -->
+                <div class="card-3d group cursor-pointer" onclick="selectRoom('family')">
+                    <div class="relative overflow-hidden rounded-2xl mb-6">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80" 
+                             alt="Family Suite" 
+                             class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="text-sm tracking-widest">FROM ₱15,000/NIGHT</span>
+                        </div>
+                    </div>
+                    <h3 class="serif text-2xl text-[#1A3A4A] mb-2">Family Suites</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Spacious luxury for the whole family. Multiple bedrooms, living area, and direct beach access.</p>
+                    <div class="mt-4 flex items-center text-[#2C5F6F] text-sm font-semibold group-hover:text-[#E07A5F] transition-colors">
+                        <span>VIEW DETAILS</span>
+                        <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="py-24 bg-[#2C5F6F] text-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <svg width="100%" height="100%">
+                <pattern id="waves" x="0" y="0" width="100" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M0 10 Q25 20 50 10 T100 10" fill="none" stroke="white" stroke-width="1"/>
+                </pattern>
+                <rect width="100%" height="100%" fill="url(#waves)"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-[#E07A5F] tracking-[0.3em] text-sm font-semibold">EXPERIENCES</span>
+                <h2 class="serif text-5xl md:text-6xl mt-4">Curated for You</h2>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center group p-6 rounded-2xl hover:bg-white/5 transition-colors cursor-pointer">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="serif text-xl mb-2">Kids' Club</h3>
+                    <p class="text-white/70 text-sm">Supervised activities and playground for young adventurers</p>
+                </div>
+
+                <div class="text-center group p-6 rounded-2xl hover:bg-white/5 transition-colors cursor-pointer">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="serif text-xl mb-2">Ocean Spa</h3>
+                    <p class="text-white/70 text-sm">Rejuvenating treatments with sea-inspired therapies</p>
+                </div>
+
+                <div class="text-center group p-6 rounded-2xl hover:bg-white/5 transition-colors cursor-pointer">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="serif text-xl mb-2">Water Sports</h3>
+                    <p class="text-white/70 text-sm">Kayaking, snorkeling, and island hopping adventures</p>
+                </div>
+
+                <div class="text-center group p-6 rounded-2xl hover:bg-white/5 transition-colors cursor-pointer">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="serif text-xl mb-2">Conference</h3>
+                    <p class="text-white/70 text-sm">Beachfront meeting rooms for inspired gatherings</p>
+                </div>
+            </div>
+
+            <div class="mt-16 grid md:grid-cols-2 gap-8 items-center">
+                <div class="img-zoom rounded-2xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80" 
+                         alt="Pool" 
+                         class="w-full h-96 object-cover">
+                </div>
+                <div class="space-y-6">
+                    <h3 class="serif text-4xl">Infinity Pool & Fitness</h3>
+                    <p class="text-white/80 leading-relaxed">
+                        Our stunning infinity pool appears to merge with the ocean, offering the perfect spot for sunset cocktails. The state-of-the-art fitness center features floor-to-ceiling windows overlooking the beach, making every workout a pleasure.
+                    </p>
+                    <button class="border-2 border-white px-8 py-3 rounded-full hover:bg-white hover:text-[#2C5F6F] transition-all duration-300">
+                        EXPLORE AMENITIES
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dining Section -->
+    <section id="dining" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="order-2 md:order-1 space-y-6">
+                    <span class="text-[#E07A5F] tracking-[0.3em] text-sm font-semibold">CULINARY JOURNEY</span>
+                    <h2 class="serif text-5xl md:text-6xl text-[#1A3A4A] leading-tight">
+                        Taste the <br>
+                        <span class="italic text-[#2C5F6F]">Ocean's Bounty</span>
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        From fresh seafood caught daily by local fishermen to international cuisine crafted by our executive chef, every meal at Vespera is a celebration of flavor. Enjoy beachfront dining under the stars or casual poolside refreshments.
+                    </p>
+                    <ul class="space-y-4 pt-4">
+                        <li class="flex items-center space-x-3">
+                            <span class="w-2 h-2 bg-[#E07A5F] rounded-full"></span>
+                            <span class="text-gray-700">The Coral Restaurant - Fine Dining</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="w-2 h-2 bg-[#E07A5F] rounded-full"></span>
+                            <span class="text-gray-700">Beach Bar - Cocktails & Tapas</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="w-2 h-2 bg-[#E07A5F] rounded-full"></span>
+                            <span class="text-gray-700">In-Room Dining - 24/7 Service</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="order-1 md:order-2 relative">
+                    <div class="img-zoom rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" 
+                             alt="Restaurant" 
+                             class="w-full h-[500px] object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-[#2C5F6F] text-white p-6 rounded-lg shadow-xl hidden md:block">
+                        <p class="serif text-lg italic">"Farm to table, sea to plate"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-24 bg-[#F5F1E8] relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-[#E07A5F]/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                
+                <div class="text-center mb-10 relative z-10">
+                    <span class="text-[#E07A5F] tracking-[0.3em] text-sm font-semibold">RESERVATIONS</span>
+                    <h2 class="serif text-4xl md:text-5xl text-[#1A3A4A] mt-4">Book Your Escape</h2>
+                    <p class="text-gray-600 mt-4">Family packages available • Best rate guaranteed</p>
+                </div>
+
+                <form id="booking-form" class="space-y-6 relative z-10" onsubmit="handleBooking(event)">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2 tracking-wider">CHECK-IN</label>
+                            <input type="date" required 
+                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-[#2C5F6F] focus:ring-2 focus:ring-[#2C5F6F]/20 outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2 tracking-wider">CHECK-OUT</label>
+                            <input type="date" required 
+                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-[#2C5F6F] focus:ring-2 focus:ring-[#2C5F6F]/20 outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2 tracking-wider">ROOM TYPE</label>
+                            <select id="room-select" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-[#2C5F6F] focus:ring-2 focus:ring-[#2C5F6F]/20 outline-none transition-all">
+                                <option value="standard">Standard Room - ₱5,000/night</option>
+                                <option value="deluxe">Deluxe Ocean View - ₱10,000/night</option>
+                                <option value="family">Family Suite - ₱15,000/night</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2 tracking-wider">GUESTS</label>
+                            <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-[#2C5F6F] focus:ring-2 focus:ring-[#2C5F6F]/20 outline-none transition-all">
+                                <option>2 Adults</option>
+                                <option>2 Adults, 1 Child</option>
+                                <option>2 Adults, 2 Children</option>
+                                <option>Family Package (4+)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2 tracking-wider">FULL NAME</label>
+                        <input type="text" placeholder="Your Name" required 
+                               class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-[#2C5F6F] focus:ring-2 focus:ring-[#2C5F6F]/20 outline-none transition-all">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2 tracking-wider">EMAIL</label>
+                        <input type="email" placeholder="your@email.com" required 
+                               class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-[#2C5F6F] focus:ring-2 focus:ring-[#2C5F6F]/20 outline-none transition-all">
+                    </div>
+
+                    <button type="submit" 
+                            class="w-full bg-[#E07A5F] text-white py-4 rounded-lg text-lg font-semibold tracking-widest hover:bg-[#d4694f] transition-all duration-300 transform hover:scale-[1.02] shadow-lg">
+                        CHECK AVAILABILITY
+                    </button>
+                </form>
+
+                <div id="booking-success" class="hidden text-center py-12">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-green-100 flex items-center justify-center">
+                        <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <h3 class="serif text-3xl text-[#1A3A4A] mb-4">Request Received!</h3>
+                    <p class="text-gray-600 mb-6">Our concierge will contact you within 24 hours to confirm your reservation.</p>
+                    <button onclick="resetForm()" class="text-[#2C5F6F] font-semibold hover:text-[#E07A5F] transition-colors">
+                        Make Another Booking
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-[#1A3A4A] text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=80" 
+                 alt="Beach texture" 
+                 class="w-full h-full object-cover">
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <span class="text-[#E07A5F] tracking-[0.3em] text-sm font-semibold">GET IN TOUCH</span>
+                    <h2 class="serif text-5xl md:text-6xl mt-4 mb-8">Visit Us</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-1">Address</h3>
+                                <p class="text-white/70">Beachfront Drive, Samal Island<br>Davao del Norte, Philippines</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-1">Phone</h3>
+                                <p class="text-white/70">+63 917 123 4567</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-1">Email</h3>
+                                <p class="text-white/70">reservations@vesperahotel.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 flex space-x-4">
+                        <a href="https://facebook.com/vesperahotelsamal" target="_blank" 
+                           class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#E07A5F] transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#E07A5F] transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+                    <h3 class="serif text-2xl mb-6">Send us a Message</h3>
+                    <form class="space-y-4" onsubmit="event.preventDefault(); alert('Thank you for your message! We will respond shortly.');">
+                        <input type="text" placeholder="Your Name" required 
+                               class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:border-[#E07A5F] outline-none transition-all">
+                        <input type="email" placeholder="Your Email" required 
+                               class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:border-[#E07A5F] outline-none transition-all">
+                        <textarea placeholder="Your Message" rows="4" required 
+                                  class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:border-[#E07A5F] outline-none transition-all resize-none"></textarea>
+                        <button type="submit" 
+                                class="w-full bg-[#E07A5F] text-white py-3 rounded-lg font-semibold tracking-wider hover:bg-[#d4694f] transition-all">
+                            SEND MESSAGE
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0f2027] text-white py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="serif text-3xl tracking-widest mb-2">VESPERA</h3>
+                    <p class="text-white/50 text-sm">Coastal Serenity on Samal Island</p>
+                </div>
+                <div class="flex space-x-8 text-sm text-white/50">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">Careers</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-white/10 text-center text-white/30 text-sm">
+                <p>&copy; 2026 Vespera Hotel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
